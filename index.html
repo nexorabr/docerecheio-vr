@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Doce Recheio · Doceria em Volta Redonda</title>
+<meta name="description" content="Brownie com sorvete, taça, copo da felicidade, bolos e tortas em Santo Agostinho, Volta Redonda. Peça no WhatsApp. Terça a domingo, das 15h às 22h.">
+<meta name="theme-color" content="#2a1719">
+<meta property="og:title" content="Doce Recheio · Volta Redonda">
+<meta property="og:description" content="Doces bem recheados em Santo Agostinho. Peça no WhatsApp.">
+<meta property="og:image" content="img/topo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Shantell+Sans:wght@500;600&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Doce Recheio · "Fila de Formiguinhas · Letra Recheada"
+   As formigas da parede da loja andam pela página; títulos com letra de recheio (rosa por dentro, contorno de chocolate) como a sacola;
+   listras do balcão (coral, branco, chocolate) separam as partes. */
+:root{
+ --choc:#2a1719;--choc2:#3b2326;--coral:#e2503b;--coral-t:#b3341f;--coral-c:#ff8a70;
+ --rosa:#f7d3d5;--rosa2:#fbe7e7;--neon:#ff6fb7;--papel:#fdf8f4;--creme:#fff3ea;
+ --ink:#2a1719;--ink2:#5a4144;
+ --f-tit:"Grandstander",system-ui,sans-serif;--f-txt:"Spline Sans",system-ui,sans-serif;--f-mao:"Shantell Sans","Spline Sans",sans-serif;
+ --borda:clamp(20px,5vw,72px);--sec:clamp(72px,10vw,136px);--max:1280px;
+ --listra:repeating-linear-gradient(90deg,var(--coral) 0 26px,#fff 26px 38px,var(--choc) 38px 64px,#fff 64px 76px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-txt);color:var(--ink);background:var(--papel);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--borda));margin:0 auto;padding:0 var(--borda)}
+.rot{font-family:var(--f-mao);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--coral-t);display:inline-flex;align-items:center;gap:10px}
+.escuro .rot{color:var(--coral-c)}
+h1,h2,h3{font-family:var(--f-tit);font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(38px,6.4vw,76px);margin:14px 0 18px}
+h3{font-size:clamp(24px,2.4vw,30px);line-height:1.08}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em}
+/* letra recheada: rosa por dentro, chocolate em volta (como a sacola) */
+.recheada{color:var(--rosa);text-shadow:2px 0 0 var(--choc),-2px 0 0 var(--choc),0 2px 0 var(--choc),0 -2px 0 var(--choc),2px 2px 0 var(--choc),-2px -2px 0 var(--choc),2px -2px 0 var(--choc),-2px 2px 0 var(--choc),5px 6px 0 var(--choc)}
+.sombra{text-shadow:4px 4px 0 var(--rosa)}
+.escuro{background:var(--choc);color:var(--creme)}
+.escuro .lead{color:#e9d6cf}
+/* botões: tijolinho de chocolate com sombra deslocada */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:10px;
+ font-family:var(--f-txt);font-weight:700;font-size:17px;text-decoration:none;border:2.5px solid var(--choc);background:var(--coral-t);color:#fff;box-shadow:4px 4px 0 var(--choc)}
+.bt:hover{background:var(--choc)}
+.bt.claro{background:var(--creme);color:var(--choc)}
+.bt.claro:hover{background:var(--rosa)}
+.escuro .bt{border-color:var(--creme);box-shadow:4px 4px 0 var(--coral)}
+.escuro .bt.claro{background:transparent;color:var(--creme)}
+.escuro .bt.claro:hover{background:var(--choc2)}
+.bt svg{width:20px;height:20px;flex:none}
+/* topo */
+.barra{position:sticky;top:0;z-index:30;background:var(--papel);border-bottom:2px solid var(--choc)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.marca{font-family:var(--f-tit);font-weight:900;font-size:25px;line-height:1;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--choc)}
+.marca b{color:var(--coral-t);font-weight:900}
+.marca small{font-family:var(--f-mao);font-size:13px;font-weight:600;color:var(--ink2)}
+.barra nav{display:none;gap:26px}
+.barra nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
+.barra nav a:hover,.barra nav a[aria-current]{border-color:var(--coral)}
+.barra .bt{min-height:46px;padding:0 18px;font-size:15px;box-shadow:3px 3px 0 var(--choc)}
+/* abertura */
+.abre{display:grid;grid-template-columns:minmax(0,1fr)}
+.abre .foto{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:#d9c3b6}
+.abre .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.abre .txt{position:relative;padding:40px var(--borda) 56px;padding-left:calc(var(--borda) + 18px)}
+.abre .txt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(180deg,var(--coral) 0 26px,#fff 26px 34px,var(--choc2) 34px 60px,#fff 60px 68px)}
+.abre h1{font-size:clamp(46px,11.5vw,104px);line-height:.98;margin:16px 0 22px}
+.abre h1 .recheada{display:inline-block}
+.abre .lead{margin-bottom:26px}
+.nota{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;margin-bottom:28px;color:#f1e1da}
+.nota strong{font-family:var(--f-tit);font-size:30px;color:var(--rosa);line-height:1}
+.estrelas{color:#ffc857;letter-spacing:2px;font-size:18px}
+.botoes{display:flex;flex-wrap:wrap;gap:14px}
+.botoes .bt{flex:1 1 220px}
+/* fila de formigas */
+.fila{background:var(--rosa);border-top:2px solid var(--choc);border-bottom:2px solid var(--choc);overflow:hidden;height:58px;position:relative}
+.fila .anda{display:flex;width:max-content;animation:anda 46s linear infinite;padding-top:8px}
+.fila svg{width:1100px;height:42px;flex:none;color:var(--choc)}
+@keyframes anda{to{transform:translateX(-1100px)}}
+/* frase da casa */
+.frase{padding:var(--sec) 0;background:var(--rosa2)}
+.frase p.diz{font-family:var(--f-mao);font-weight:600;font-size:clamp(34px,6.2vw,80px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;max-width:15em;margin-top:18px}
+.frase p.diz em{font-style:normal;color:var(--coral-t)}
+.frase .de{margin-top:26px;color:var(--ink2);max-width:34em}
+/* vitrine */
+.vitrine{padding:var(--sec) 0}
+.vitrine .cab{display:grid;gap:8px 48px;margin-bottom:44px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:40px 28px}
+.item{min-width:0;display:flex;flex-direction:column}
+.item .pic{position:relative;aspect-ratio:4/4.4;border-radius:12px;border:2.5px solid var(--choc);background:#e8d9cf;overflow:hidden}
+.item .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.item:hover .pic img{transform:scale(1.03)}
+.item.larga .pic{aspect-ratio:4/3}
+.item .num{position:absolute;left:12px;top:10px;font-family:var(--f-tit);font-weight:900;font-size:30px;line-height:1;color:var(--rosa);text-shadow:2px 0 0 var(--choc),-2px 0 0 var(--choc),0 2px 0 var(--choc),0 -2px 0 var(--choc),3px 3px 0 var(--choc)}
+.item h3{margin:20px 0 8px}
+.item p{color:var(--ink2);margin-bottom:18px;max-width:30em}
+.item .bt{align-self:flex-start;min-height:50px;font-size:16px;padding:0 22px}
+.item.aviso{background:var(--choc);color:var(--creme);border-radius:12px;padding:34px 28px;justify-content:center;gap:6px}
+.item.aviso h3{margin-top:0;font-size:clamp(28px,3vw,38px)}
+.item.aviso p{color:#e9d6cf}
+.item.aviso .rot{color:var(--coral-c)}
+.item.aviso .bt{background:var(--coral-t);border-color:var(--creme);box-shadow:4px 4px 0 var(--coral)}
+/* festa */
+.festa{padding:var(--sec) 0;position:relative}
+.festa::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--listra)}
+.festa .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.festa .quadro{border-radius:12px;overflow:hidden;border:2.5px solid var(--creme);aspect-ratio:1/1}
+.festa .quadro .pic{height:100%}
+.festa .quadro img{width:100%;height:100%;object-fit:cover}
+.festa ul{list-style:none;margin:26px 0 32px;display:grid;gap:14px}
+.festa li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;color:#f3e4de}
+.festa li b{font-family:var(--f-tit);font-size:22px;color:var(--coral-c);line-height:1.2}
+/* galeria */
+.perto{padding:var(--sec) 0}
+.mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.mural figure{border-radius:12px;overflow:hidden;border:2.5px solid var(--choc);background:#e8d9cf}
+.mural img{width:100%;height:100%;object-fit:cover}
+.mural .m1{grid-column:1/-1;aspect-ratio:6/5}
+.mural .m2{aspect-ratio:3/4.4}
+.mural .m3{aspect-ratio:3/4.4}
+.mural .m4{grid-column:1/-1;aspect-ratio:16/10}
+/* loja */
+.loja{background:var(--rosa);padding:var(--sec) 0 0}
+.loja .fotao{margin-top:40px;border-top:2.5px solid var(--choc);aspect-ratio:4/3;overflow:hidden}
+.loja .fotao img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.loja .tres{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--papel);border-top:2.5px solid var(--choc)}
+.loja .tres div{padding:30px var(--borda);border-bottom:2px solid var(--choc)}
+.loja .tres h3{font-size:26px;margin-bottom:8px}
+.loja .tres p{color:var(--ink2)}
+.loja .tres a{font-weight:700;color:var(--coral-t)}
+/* depoimentos */
+.vozes{padding:var(--sec) 0}
+.vozes .lista{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:40px}
+.voz{border:2px solid #6b4a4d;border-radius:12px;padding:30px 26px;background:var(--choc2);display:flex;flex-direction:column;gap:18px}
+.voz .estrelas{font-size:16px}
+.voz blockquote{font-size:18px;line-height:1.55;color:var(--creme)}
+.voz cite{font-style:normal;font-family:var(--f-mao);font-weight:600;color:var(--rosa);font-size:15px}
+/* pedido (kit) */
+.pedido{background:var(--rosa2);padding:var(--sec) 0}
+.pedido .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.pedido form{background:var(--papel);border:2.5px solid var(--choc);border-radius:14px;padding:28px 22px;box-shadow:6px 6px 0 var(--choc)}
+.pedido fieldset{border:0;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.pedido legend{font-family:var(--f-tit);font-weight:800;font-size:26px;margin-bottom:16px}
+.pedido fieldset label{display:inline-flex;align-items:center;padding:0 18px;border:2px solid var(--choc);border-radius:10px;font-weight:600;background:var(--papel);color:var(--ink)}
+.pedido fieldset label:has(input[type=checkbox]:checked){background:var(--choc);color:var(--rosa)}
+.pedido fieldset label:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.pedido label[for=det]{display:block;font-weight:600;margin-bottom:8px}
+.pedido input[type=text]{border:2px solid var(--choc);border-radius:10px;padding:0 14px;font-family:inherit;background:#fff;color:var(--ink)}
+.pedido input[type=text]:focus{outline:3px solid var(--coral);outline-offset:1px}
+.pedido [data-msg]{margin:20px 0;padding:16px 18px;background:var(--rosa2);border-radius:10px;font-family:var(--f-mao);font-weight:500;font-size:16px;color:var(--ink)}
+.pedido [data-envia]{width:100%}
+/* dúvidas (kit) */
+.duvidas{padding:var(--sec) 0}
+.duvidas .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.duvidas details{border-bottom:2px solid var(--choc)}
+.duvidas details:first-child{border-top:2px solid var(--choc)}
+.duvidas summary{font-family:var(--f-tit);font-weight:800;font-size:clamp(21px,2.2vw,26px);padding:16px 0;color:var(--ink)}
+.duvidas summary::after{color:var(--coral-t)}
+.duvidas details p{padding:0 0 22px;color:var(--ink2);max-width:36em}
+/* visita */
+.visita{padding:var(--sec) 0 0}
+.visita .end{font-family:var(--f-tit);font-weight:900;font-size:clamp(46px,10vw,132px);line-height:.95;margin:18px 0 10px}
+.visita .bairro{font-family:var(--f-mao);font-weight:600;font-size:clamp(19px,2vw,24px);color:var(--rosa)}
+.visita .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:48px}
+.horas{list-style:none;display:grid;gap:0}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #5a3e41;font-size:17px}
+.horas li span:last-child{font-weight:600}
+.horas li.fecha span:last-child{color:var(--coral-c)}
+.visita .acoes{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.rodape{margin-top:var(--sec);border-top:2px solid #5a3e41;padding:28px 0 110px;font-size:15px;color:#e2cdc6}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.rodape a{color:var(--rosa)}
+/* botão fixo no celular */
+.fixo{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;transform:translateY(190%);transition:transform .4s var(--ease-out)}
+.fixo.ve{transform:none}
+.fixo .bt{width:100%;box-shadow:4px 4px 0 var(--choc)}
+@media (min-width:640px){
+ .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item.larga{grid-column:span 2}
+ .mural{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mural .m1{grid-column:span 2;aspect-ratio:auto}
+ .mural .m2,.mural .m3{grid-column:span 1;aspect-ratio:3/4.6}
+ .mural .m4{grid-column:span 4}
+ .vozes .lista{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px){
+ .barra nav{display:flex}
+ .fixo{display:none}
+ .rodape{padding-bottom:28px}
+ .abre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 68px)}
+ .abre .txt{order:-1;display:flex;flex-direction:column;justify-content:center;padding:56px 56px 56px calc(var(--borda) + 26px)}
+ .abre .txt::before{width:16px}
+ .abre .foto{aspect-ratio:auto;height:100%;min-height:560px}
+ .abre .foto img{position:absolute;inset:0;object-position:50% 58%}
+ .abre h1{font-size:clamp(56px,6.4vw,100px)}
+ .vitrine .cab{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
+ .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px}
+ .item .pic{aspect-ratio:4/5}
+ .item.larga .pic{aspect-ratio:auto;height:0;padding-bottom:calc(62.5% - 0px)}
+ .item.larga{grid-column:span 2}
+ .item.larga .pic img{position:absolute;inset:0}
+ .festa .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+ .loja .fotao{aspect-ratio:21/9}
+ .loja .tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .loja .tres div{border-bottom:0;border-right:2px solid var(--choc);padding:40px 40px 48px}
+ .loja .tres div:first-child{padding-left:var(--borda)}
+ .loja .tres div:last-child{border-right:0}
+ .pedido .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+ .pedido form{padding:36px 34px}
+ .duvidas .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}
+ .visita .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:72px;align-items:start}
+ .mural .m1{grid-column:span 2;grid-row:span 2}
+ .mural .m4{grid-column:span 2}
+ .mural{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto}
+}
+@media (prefers-reduced-motion:reduce){
+ .fila .anda{animation:none}
+ .item .pic img,.fixo{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- formiguinha em pé, como as da parede da loja, levando um docinho -->
+  <symbol id="formiga" viewBox="0 0 44 42">
+   <g fill="currentColor">
+    <circle cx="27" cy="11" r="6.5"/>
+    <ellipse cx="18" cy="22" rx="6" ry="5"/>
+    <ellipse cx="11" cy="31" rx="7.5" ry="6"/>
+   </g>
+   <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M29 5 C30 1 33 0 35 1"/><path d="M25 5 C24 1 21 0 19 1"/>
+    <path d="M16 26 L12 40"/><path d="M19 27 L21 40"/><path d="M22 23 L27 39"/>
+    <path d="M22 19 L32 17"/>
+   </g>
+   <circle cx="29.5" cy="10" r="1.6" fill="#fff"/>
+  </symbol>
+  <symbol id="docinho" viewBox="0 0 16 16">
+   <path d="M2 8 h12 l-2 7 H4 Z" fill="#e2503b"/>
+   <path d="M2 8 C2 3 5 1 8 1 C11 1 14 3 14 8 Z" fill="#f7d3d5" stroke="#2a1719" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="trilha" viewBox="0 0 1100 42">
+   <g>
+    <use href="#formiga" x="0" y="0" width="44" height="42"/><use href="#docinho" x="34" y="4" width="16" height="16"/>
+    <use href="#formiga" x="110" y="0" width="44" height="42"/>
+    <use href="#formiga" x="190" y="0" width="44" height="42"/><use href="#docinho" x="224" y="4" width="16" height="16"/>
+    <use href="#formiga" x="300" y="0" width="44" height="42"/><use href="#docinho" x="334" y="4" width="16" height="16"/>
+    <use href="#formiga" x="410" y="0" width="44" height="42"/>
+    <use href="#formiga" x="470" y="0" width="44" height="42"/><use href="#docinho" x="504" y="4" width="16" height="16"/>
+    <use href="#formiga" x="590" y="0" width="44" height="42"/><use href="#docinho" x="624" y="4" width="16" height="16"/>
+    <use href="#formiga" x="690" y="0" width="44" height="42"/>
+    <use href="#formiga" x="770" y="0" width="44" height="42"/><use href="#docinho" x="804" y="4" width="16" height="16"/>
+    <use href="#formiga" x="880" y="0" width="44" height="42"/>
+    <use href="#formiga" x="950" y="0" width="44" height="42"/><use href="#docinho" x="984" y="4" width="16" height="16"/>
+    <use href="#formiga" x="1040" y="0" width="44" height="42"/>
+   </g>
+  </symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+ </defs>
+</svg>
+
+<header class="barra">
+ <div class="wrap">
+  <a class="marca" href="#topo" aria-label="Doce Recheio, início"><span><b>doce</b> recheio</span><small>VR</small></a>
+  <nav aria-label="Seções">
+   <a href="#doces">Doces</a><a href="#festa">Aniversário</a><a href="#loja">A loja</a><a href="#pedido">Pedido</a><a href="#visita">Horário</a>
+  </nav>
+  <a class="bt" data-btn data-botao-topo href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir</a>
+ </div>
+</header>
+
+<main id="topo">
+ <section class="abre escuro" aria-labelledby="t-abre">
+  <div class="foto"><img src="img/topo.jpg" width="1500" height="2063" alt="Brownie com sorvete e cobertura recebendo calda de chocolate, servido no prato" fetchpriority="high"></div>
+  <div class="txt">
+   <span class="rot" data-abre="0">Doceria em Santo Agostinho · Volta Redonda</span>
+   <h1 id="t-abre" data-abre="1">Bateu vontade de doce? <span class="recheada">Tem recheio</span> de sobra.</h1>
+   <p class="lead" data-abre="2">Brownie com sorvete, taça, copo da felicidade, bolo e torta. Peça pelo WhatsApp ou venha comer aqui, de terça a domingo, das 15h às 22h.</p>
+   <p class="nota" data-abre="3"><strong>5,0</strong><span class="estrelas" aria-hidden="true">★★★★★</span><span>1.058 avaliações no Google</span></p>
+   <div class="botoes" data-cta-topo data-abre="4">
+    <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir no WhatsApp</a>
+    <a class="bt claro" data-btn href="#doces">Ver os doces</a>
+   </div>
+  </div>
+ </section>
+
+ <div class="fila" aria-hidden="true"><div class="anda"><svg><use href="#trilha"/></svg><svg><use href="#trilha"/></svg><svg><use href="#trilha"/></svg></div></div>
+
+ <section class="frase" aria-labelledby="t-frase">
+  <div class="wrap">
+   <h2 id="t-frase" class="rot">Escrito na parede da loja</h2>
+   <p class="diz" data-palavras>Doce: a vida, o dia e o recheio.</p>
+   <p class="de">Quem pede aqui comenta a mesma coisa: doce bem recheado, em boa quantidade, bem embalado para levar.</p>
+  </div>
+ </section>
+
+ <section class="vitrine" id="doces" aria-labelledby="t-doces">
+  <div class="wrap">
+   <div class="cab">
+    <div><span class="rot">O balcão</span><h2 id="t-doces" class="sombra">O que sai daqui</h2></div>
+    <p class="lead">Para comer na mesa, levar no pote ou dividir em casa. Escolha e chame no WhatsApp: o pedido já vai escrito.</p>
+   </div>
+   <div class="grade">
+    <article class="item larga" data-entra="foto">
+     <div class="pic"><img src="img/bolo.jpg" width="1200" height="970" loading="lazy" alt="Bolo de camadas com morango por dentro e por cima, com vela de número 2"><span class="num" aria-hidden="true">01</span></div>
+     <h3>Bolo com morango</h3>
+     <p>Camada de recheio, camada de morango, e vela em cima. Para o parabéns da família.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20bolo%20com%20morango.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este bolo</a>
+    </article>
+    <article class="item" data-entra="foto">
+     <div class="pic"><img src="img/brownie.jpg" width="1000" height="1000" loading="lazy" alt="Brownie com bola de sorvete e calda de chocolate no prato"><span class="num" aria-hidden="true">02</span></div>
+     <h3>Brownie com sorvete</h3>
+     <p>Quente por baixo, sorvete por cima, calda escorrendo. Para comer aqui na mesa.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20brownie%20com%20sorvete.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a>
+    </article>
+    <article class="item" data-entra="foto">
+     <div class="pic"><img src="img/taca.jpg" width="1000" height="1250" loading="lazy" alt="Taça de vidro com camadas de brownie e creme, sorvete e morango por cima"><span class="num" aria-hidden="true">03</span></div>
+     <h3>Taça</h3>
+     <p>Brownie, creme, sorvete e morango em camadas. Para quem quer tudo de uma vez.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20a%20ta%C3%A7a.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir esta</a>
+    </article>
+    <article class="item" data-entra="foto">
+     <div class="pic"><img src="img/pote.jpg" width="1050" height="1312" loading="lazy" alt="Copo com tampa cheio de camadas de chocolate, creme e morango"><span class="num" aria-hidden="true">04</span></div>
+     <h3>Copo da felicidade</h3>
+     <p>Camadas até a tampa, com morango. Vai na mão, para comer no caminho.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20copo%20da%20felicidade.%20Quais%20sabores%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a>
+    </article>
+    <article class="item" data-entra="foto">
+     <div class="pic"><img src="img/tortinhas.jpg" width="800" height="800" loading="lazy" alt="Cookie grande com gotas de chocolate embalado"><span class="num" aria-hidden="true">05</span></div>
+     <h3>Cookie</h3>
+     <p>Grande, com pedaços de chocolate, embalado um a um. Para o café da tarde.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20cookie.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a>
+    </article>
+    <article class="item larga" data-entra="foto">
+     <div class="pic"><img src="img/taca-topo.jpg" width="1200" height="937" loading="lazy" alt="Pote fechado com doce de chocolate, creme e morango, com o selo da Doce Recheio"><span class="num" aria-hidden="true">06</span></div>
+     <h3>Doce no pote</h3>
+     <p>Fechado com o selo da casa, pronto para levar para casa ou mandar de presente.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20doce%20no%20pote.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no pote</a>
+    </article>
+    <article class="item larga" data-entra="foto">
+     <div class="pic"><img src="img/tortinhas2.jpg" width="900" height="900" loading="lazy" alt="Fatia de bolo de chocolate com creme rosa, creme branco e morangos picados por cima"><span class="num" aria-hidden="true">07</span></div>
+     <h3>Fatia com morango</h3>
+     <p>Bolo de chocolate coberto de creme e morango picado. Uma para você, outra para quem veio junto.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20a%20fatia%20com%20morango.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir esta</a>
+    </article>
+    <article class="item" data-entra="foto">
+     <div class="pic"><img src="img/brownie-detalhe.jpg" width="667" height="662" loading="lazy" alt="Fatia de torta com base crocante, camada de doce e creme polvilhado"><span class="num" aria-hidden="true">08</span></div>
+     <h3>Torta</h3>
+     <p>Na fatia ou inteira, para dividir no aniversário.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20pedir%20torta.%20Quais%20sabores%20e%20tamanhos%20tem%3F" target="_blank" rel="noopener">Pedir torta</a>
+    </article>
+    <article class="item aviso">
+     <span class="rot">E tem mais</span>
+     <h3>O balcão não cabe numa página.</h3>
+     <p>Pergunte o que tem hoje: a resposta vem pelo WhatsApp.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site.%20O%20que%20tem%20hoje%3F" target="_blank" rel="noopener">Perguntar o que tem</a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="festa escuro" id="festa" aria-labelledby="t-festa">
+  <div class="wrap grid">
+   <div class="quadro" data-entra="foto"><div class="pic"><img src="img/bolo-detalhe.jpg" width="1100" height="1100" loading="lazy" alt="Bolo de chocolate com morangos e velas em cima, laço rosa em volta"></div></div>
+   <div>
+    <span class="rot">Aniversário</span>
+    <h2 id="t-festa"><span class="recheada">Parabéns</span> que não passa em branco.</h2>
+    <p class="lead">Bolo e torta inteiros para o aniversário, até para aquele que alguém lembrou em cima da hora.</p>
+    <ul>
+     <li><b>1</b><span>Chame no WhatsApp e diga para quando é.</span></li>
+     <li><b>2</b><span>Conte para quantas pessoas, para acertar o tamanho.</span></li>
+     <li><b>3</b><span>A equipe passa as opções e o valor na conversa.</span></li>
+    </ul>
+    <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20um%20bolo%20para%20anivers%C3%A1rio.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir bolo de aniversário</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="perto" id="perto" aria-labelledby="t-perto">
+  <div class="wrap">
+   <span class="rot">Pra levar e pra ficar</span>
+   <h2 id="t-perto" class="sombra">A casa das formiguinhas</h2>
+   <p class="lead">As formiguinhas da parede levam docinho de um lado para o outro. Você leva o seu na sacola rosa.</p>
+   <div class="mural">
+    <figure class="m1" data-entra="foto"><div class="pic" style="height:100%"><img src="img/tortinha-flow.jpg" width="600" height="500" loading="lazy" alt="Balcão listrado de coral, branco e chocolate com o nome Doce Recheio"></div></figure>
+    <figure class="m2"><img src="img/brownie-flow.jpg" width="450" height="700" loading="lazy" alt="Formiguinhas desenhadas na parede da loja carregando docinhos"></figure>
+    <figure class="m3"><img src="img/loja2.jpg" width="1067" height="1200" loading="lazy" alt="Doces nas embalagens para levar: pote, bolo e fatia"></figure>
+    <figure class="m4"><img src="img/topo-m.jpg" width="1000" height="620" loading="lazy" alt="Sacola rosa com o nome doce recheio"></figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="loja" id="loja" aria-labelledby="t-loja">
+  <div class="wrap">
+   <span class="rot">A loja</span>
+   <h2 id="t-loja">Senta, pede e fica mais um pouco.</h2>
+   <p class="lead">Mesa para a turma, para o casal ou para você sozinho com uma taça. Fica na Rua da Feira, em Santo Agostinho.</p>
+  </div>
+  <div class="fotao" data-entra="foto"><div class="pic" style="height:100%"><img src="img/loja.jpg" width="1600" height="1200" loading="lazy" alt="Salão da Doce Recheio com mesas e cadeiras rosa, balcão listrado e formiguinhas na parede"></div></div>
+  <div class="tres">
+   <div><h3>Para comer aqui</h3><p>Tem mesa para sentar e pedir na hora, de terça a domingo, a partir das 15h.</p></div>
+   <div><h3>Para levar</h3><p>Passe no balcão e leve no pote, na caixa ou na sacola.</p></div>
+   <div><h3>Como chegar</h3><p>Av. Mil e Cinquenta (Rua da Feira), 291, Santo Agostinho. <a href="https://maps.google.com/?cid=8414830537323340137" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div>
+  </div>
+ </section>
+
+ <section class="vozes escuro" id="avaliacoes" aria-labelledby="t-vozes">
+  <div class="wrap">
+   <span class="rot">Nota 5 em 1.058 avaliações</span>
+   <h2 id="t-vozes">Quem já pediu <span class="recheada">conta</span></h2>
+   <div class="lista">
+    <figure class="voz" data-entra="sobe"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><blockquote>Precisei de um bolo de última hora para o aniversário do meu pai, e a doce recheio me salvou, além do atendimento super educado, da entrega rápida, e de diversas opções que me deram pra me ajudar, me entregaram um bolo simplesmente incrível e gostoso, não sobrou um pedaço.<br>Equipe da doce recheio, meus mais sinceros obrigado.</blockquote><cite>Rafaela S., no Google</cite></figure>
+    <figure class="voz"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><blockquote>Simplesmente perfeito! A entrega é rápida, eles são super atenciosos quando se tem uma dúvida ou dificuldade no site e os doces são maravilhosos!!! Já comprei várias vezes e em todas estava impecável. E os preços são justos pela qualidade que eles entregam.Sou cliente fiel</blockquote><cite>Thayene R., no Google</cite></figure>
+    <figure class="voz"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><blockquote>Sou apaixonado. Copo da felicidade de doce de leite e ninho com morango. Super recomendo!!!!</blockquote><cite>Adriano, no Google</cite></figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <div class="wrap grid">
+   <div>
+    <span class="rot">Monte o pedido</span>
+    <h2 id="t-pedido" class="sombra">Marque, escreva, mande.</h2>
+    <p class="lead">Toque no que você quer, diga para quando e quantas pessoas. A mensagem sai pronta no WhatsApp da loja, é só enviar.</p>
+   </div>
+   <form data-pedido="5524998131634" data-oi="Oi, Doce Recheio! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+    <fieldset><legend>O que vai hoje?</legend>
+     <label><input type="checkbox" value="brownie com sorvete" checked>Brownie com sorvete</label>
+     <label><input type="checkbox" value="taça">Taça</label>
+     <label><input type="checkbox" value="copo da felicidade">Copo da felicidade</label>
+     <label><input type="checkbox" value="bolo">Bolo</label>
+     <label><input type="checkbox" value="torta">Torta</label>
+     <label><input type="checkbox" value="cookie">Cookie</label>
+    </fieldset>
+    <label for="det">Algum detalhe? (opcional)</label><input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+    <p data-msg aria-live="polite">Oi, Doce Recheio! Vim pelo site e quero pedir brownie com sorvete. O que tem hoje e qual o valor?</p>
+    <a class="bt" data-btn data-envia href="https://wa.me/5524998131634" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Enviar no WhatsApp</a>
+   </form>
+  </div>
+ </section>
+
+ <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="wrap grid">
+   <div><span class="rot">Antes de pedir</span><h2 id="t-duvidas" class="sombra">Dúvidas de quem pede</h2></div>
+   <div>
+    <details><summary>Como faço o pedido?</summary><p>Monte o pedido aqui em cima ou chame direto no WhatsApp (24) 99813-1634. Diga o que quer e para quando.</p></details>
+    <details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa pelo WhatsApp, conforme o doce e o tamanho.</p></details>
+    <details><summary>Vocês entregam?</summary><p>Pergunte no WhatsApp se atende o seu endereço e como fica a entrega.</p></details>
+    <details><summary>Que horas abre?</summary><p>De terça a domingo, das 15h às 22h. Segunda é fechado.</p></details>
+    <details><summary>Dá para comer aí?</summary><p>Dá sim: tem mesas na loja, na Av. Mil e Cinquenta (Rua da Feira), 291, Santo Agostinho.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="visita escuro" id="visita" aria-labelledby="t-visita">
+  <div class="wrap">
+   <span class="rot">Onde e quando</span>
+   <h2 id="t-visita" class="end">Rua da Feira, <span class="recheada">291</span></h2>
+   <p class="bairro">Av. Mil e Cinquenta · Santo Agostinho · Volta Redonda</p>
+   <div class="grid">
+    <ul class="horas" aria-label="Horário de funcionamento">
+     <li class="fecha"><span>Segunda</span><span>Fechado</span></li>
+     <li><span>Terça</span><span>15h às 22h</span></li>
+     <li><span>Quarta</span><span>15h às 22h</span></li>
+     <li><span>Quinta</span><span>15h às 22h</span></li>
+     <li><span>Sexta</span><span>15h às 22h</span></li>
+     <li><span>Sábado</span><span>15h às 22h</span></li>
+     <li><span>Domingo</span><span>15h às 22h</span></li>
+    </ul>
+    <div class="acoes">
+     <p class="lead">Venha sentar ou chame no WhatsApp para pedir.</p>
+     <a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
+     <a class="bt claro" data-btn href="https://maps.google.com/?cid=8414830537323340137" target="_blank" rel="noopener">Ver no mapa</a>
+    </div>
+   </div>
+  </div>
+  <footer class="rodape">
+   <div class="wrap"><span>Doce Recheio · Volta Redonda</span><a href="https://www.instagram.com/docerecheiovr/" target="_blank" rel="noopener">@docerecheiovr no Instagram</a></div>
+  </footer>
+ </section>
+</main>
+
+<div class="fixo" id="fixo"><a class="bt" data-btn href="https://wa.me/5524998131634?text=Oi%2C%20Doce%20Recheio%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir no WhatsApp</a></div>
+<script>
+(function(){var f=document.getElementById('fixo');function v(){f.classList.toggle('ve',scrollY>700)}addEventListener('scroll',v,{passive:true});v()})();
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
